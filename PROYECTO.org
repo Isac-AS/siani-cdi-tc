@@ -1,0 +1,74 @@
+#+TITLE: Recomendador de revistas científicas
+#+LANGUAGE: es
+
+* Planteamiento
+
+Dado el título, el resumen y las palabras clave de un artículo, recomendar
+una de las revistas Elsevier asignadas. Lo planteamos como clasificación de
+texto: la etiqueta de cada artículo es la revista que lo publicó. Acertar
+esa revista sirve como aproximación al encaje temático, no como estimación
+de la probabilidad de aceptación.
+
+El enunciado pide un corpus de artículos de 2021 a 2025 y dos modelos en
+Python: uno clásico con scikit-learn (70 % de la nota) y otro neuronal con
+PyTorch (30 %). Primero haremos funcionar el recorrido completo con el
+modelo clásico y luego compararemos los dos con las mismas particiones.
+
+* TODO Confirmar las revistas y hacer una exportación piloto
+- [ ] Conseguir la lista de revistas en el campus virtual o preguntarle al
+  profesor. El PDF explica la exportación, pero no enumera las candidatas.
+- [ ] Exportar uno o dos números desde ScienceDirect vía la biblioteca en
+  RIS o BibTeX. Comprobar si llegan el título, el resumen y las palabras clave
+  antes de recopilar el resto.
+- [ ] Convertir la muestra en un CSV e inspeccionar varias filas a mano.
+
+* TODO Preparar el corpus
+- [ ] Recopilar los artículos de las revistas asignadas (2021–2025) y guardar
+  las exportaciones originales por revista y año.
+- [ ] Generar un CSV con DOI, revista, año, título, resumen y palabras clave.
+  Unificar nombres de revistas y eliminar duplicados por DOI o título
+  normalizado. Documentar el criterio para editoriales y registros incompletos.
+- [ ] Contar artículos y campos ausentes por revista y año. Si todas las
+  clases tienen cobertura suficiente, separar 2021–2023 para entrenamiento,
+  2024 para validación y 2025 para prueba. Guardar la partición y comprobar
+  que ningún artículo aparece en más de un conjunto.
+
+* TODO Entrenar el modelo clásico (scikit-learn)
+- [ ] Concatenar título, resumen y palabras clave. Construir la matriz
+  TF-IDF de términos y documentos ajustándola solo con entrenamiento.
+- [ ] Entrenar una regresión logística y compararla en validación con la
+  regla de recomendar siempre la revista más frecuente en entrenamiento.
+  Probar una SVM lineal si aporta una comparación útil.
+
+* TODO Entrenar el modelo neuronal (PyTorch)
+- [ ] Empezar con una red pequeña: embeddings de palabras, promedio de los
+  vectores y una capa de clasificación. Crear el vocabulario con entrenamiento.
+- [ ] Usar la misma validación para elegir el punto de parada y guardar el
+  modelo junto con su vocabulario y la correspondencia de clases.
+
+* TODO Evaluar y preparar una demo
+- [ ] Elegir configuraciones con validación y evaluar los dos modelos en
+  la prueba reservada. Comparar F1 macro, acierto en primera posición y,
+  si hay más de tres candidatas, acierto entre las tres primeras.
+- [ ] Revisar qué revistas se confunden y discutir ejemplos en la memoria.
+- [ ] Preparar un comando que acepte título, resumen y palabras clave y
+  devuelva la revista recomendada.
+
+* Organización del repositorio
+- =data/raw/=: exportaciones originales. =data/processed/=: corpus limpio y
+  particiones. Confirmar qué datos se pueden incluir en Git antes de subirlos.
+- =src/=: scripts de preparación, entrenamiento, evaluación y predicción.
+- =results/=: métricas y figuras. =docs/=: memoria y presentación.
+- Documentar en el README los comandos, las dependencias y las semillas para
+  reproducir los experimentos.
+
+* TODO Entregar por el campus virtual
+DEADLINE: <2027-01-10 Sun>
+- [ ] Comprimir la memoria, la presentación en PowerPoint, el código Python
+  y los conjuntos de datos utilizados.
+- [ ] Comprobar que se pueden reproducir los resultados con lo entregado.
+
+* TODO Defender el trabajo
+DEADLINE: <2027-01-29 Fri>
+- [ ] Acordar la tutoría con el profesor y ensayar la explicación de los
+  modelos, los resultados y sus limitaciones.
