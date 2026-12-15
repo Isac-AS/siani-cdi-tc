@@ -14,24 +14,43 @@ Python: uno clásico con scikit-learn (70 % de la nota) y otro neuronal con
 PyTorch (30 %). Primero haremos funcionar el recorrido completo con el
 modelo clásico y luego compararemos los dos con las mismas particiones.
 
-* TODO Confirmar las revistas y hacer una exportación piloto
-- [ ] Conseguir la lista de revistas en el campus virtual o preguntarle al
-  profesor. El PDF explica la exportación, pero no enumera las candidatas.
-- [ ] Exportar uno o dos números desde ScienceDirect vía la biblioteca en
-  RIS o BibTeX. Comprobar si llegan el título, el resumen y las palabras clave
-  antes de recopilar el resto.
-- [ ] Convertir la muestra en un CSV e inspeccionar varias filas a mano.
+* TODO Confirmar la lista de revistas asignadas
+- [ ] Consultar la lista en el campus virtual. Si allí tampoco figura,
+  pedirla al profesor. El PDF explica la exportación, pero no enumera las
+  candidatas.
+
+* TODO Hacer una exportación piloto con las revistas confirmadas
+- [ ] Exportar un número de cada una de dos revistas distintas desde
+  ScienceDirect vía la biblioteca, en RIS o BibTeX e incluyendo el resumen.
+- [ ] Convertir la muestra en CSV y cotejar varias filas de ambas revistas
+  con sus fichas en ScienceDirect. Si faltan títulos, resúmenes o palabras
+  clave, comprobar si faltan en la ficha, en la exportación o en el CSV.
+- [ ] Medir cuánto se tarda por número y contar los números publicados por
+  cada revista en 2021–2025. Estimar con ello las horas de recopilación
+  antes de iniciar la descarga completa.
 
 * TODO Preparar el corpus
+- [ ] A partir del piloto, fijar qué tipos de publicación se incluyen
+  (en particular, editoriales y correcciones) y qué año se asigna si la
+  fecha de publicación en línea difiere de la del número.
+- [ ] Fijar los campos imprescindibles antes de procesar el corpus completo.
+  Como criterio inicial para revisar en el piloto, exigir título y resumen
+  y conservar los artículos sin palabras clave. Registrar por revista y año
+  los campos ausentes y cuántos registros se excluyen por cada motivo.
 - [ ] Recopilar los artículos de las revistas asignadas (2021–2025) y guardar
   las exportaciones originales por revista y año.
 - [ ] Generar un CSV con DOI, revista, año, título, resumen y palabras clave.
   Unificar nombres de revistas y eliminar duplicados por DOI o título
-  normalizado. Documentar el criterio para editoriales y registros incompletos.
-- [ ] Contar artículos y campos ausentes por revista y año. Si todas las
-  clases tienen cobertura suficiente, separar 2021–2023 para entrenamiento,
-  2024 para validación y 2025 para prueba. Guardar la partición y comprobar
-  que ningún artículo aparece en más de un conjunto.
+  normalizado.
+- [ ] Tras la limpieza, contar los artículos por revista y año. Probar el
+  reparto 2021–2023 para entrenamiento, 2024 para validación y 2025 para
+  prueba. Comprobar que cada revista está representada en los tres conjuntos
+  y justificar si sus recuentos permiten entrenarla y evaluar sus resultados.
+- [ ] Si alguna revista queda sin ejemplos o con muy pocos, revisar primero
+  si faltan exportaciones. Si persiste el problema, ajustar los cortes
+  temporales o justificar una partición estratificada por revista. Guardar
+  la misma partición para ambos modelos y comprobar que ningún artículo
+  aparece en más de un conjunto.
 
 * TODO Entrenar el modelo clásico (scikit-learn)
 - [ ] Concatenar título, resumen y palabras clave. Construir la matriz
@@ -47,8 +66,11 @@ modelo clásico y luego compararemos los dos con las mismas particiones.
   modelo junto con su vocabulario y la correspondencia de clases.
 
 * TODO Evaluar y preparar una demo
-- [ ] Elegir configuraciones con validación y evaluar los dos modelos en
-  la prueba reservada. Comparar F1 macro, acierto en primera posición y,
+- [ ] Usar F1 macro en validación como métrica principal para elegir la
+  configuración de cada modelo y el punto de parada de la red. Así, cada
+  revista tiene el mismo peso al seleccionar los modelos.
+- [ ] Evaluar las configuraciones elegidas en la prueba reservada.
+  Comparar F1 macro, acierto en primera posición y,
   si hay más de tres candidatas, acierto entre las tres primeras.
 - [ ] Revisar qué revistas se confunden y discutir ejemplos en la memoria.
 - [ ] Preparar un comando que acepte título, resumen y palabras clave y
@@ -64,6 +86,9 @@ modelo clásico y luego compararemos los dos con las mismas particiones.
 
 * TODO Entregar por el campus virtual
 DEADLINE: <2027-01-10 Sun>
+- [ ] Explicar en la memoria el proceso seguido, justificar las decisiones
+  sobre el corpus, las particiones, los modelos y las métricas, e indicar
+  los paquetes adicionales utilizados. Analizar y discutir los resultados.
 - [ ] Comprimir la memoria, la presentación en PowerPoint, el código Python
   y los conjuntos de datos utilizados.
 - [ ] Comprobar que se pueden reproducir los resultados con lo entregado.
